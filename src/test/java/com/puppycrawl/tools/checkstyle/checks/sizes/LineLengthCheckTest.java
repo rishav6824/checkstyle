@@ -162,3 +162,12 @@ public class LineLengthCheckTest extends AbstractModuleTestSupport {
         verify(checkerConfig, getPath("InputLineLengthUnmappableCharacters.java"), expected);
     }
 }
+@Test
+public void testTextBlockIgnored() throws Exception {
+    final String[] expected = {
+        // No violations expected for text block content
+    };
+
+    verifyWithInlineConfigParser(
+        getPath("InputLineLengthTextBlock.java"), expected);
+}
